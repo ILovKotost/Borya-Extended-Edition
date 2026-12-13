@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "mcfriend_petting_addon",
+  "version": "1.0.0",
+  "name": "McFriend Petting",
+  "environment": "*",
+  "entrypoints": {
+    "mcfriend:petting": [
+      "net.donila.friend.addon.petting.BoryaPetting"
+    ]
+  },
+  "depends": {
+    "mcfriend": "*",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabricloader": ">=0.20.1"
+  }
+}

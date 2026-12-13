@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"mcfriend_community","version":"1.0.0","name":"McFriend Community Board","environment":"*","entrypoints":{"main":["mcfriend.addons.community.CommunityBoard"]},"depends":{"mcfriend":"*","fabric-api":"*","minecraft":"1.21.1","java":">=21"}}

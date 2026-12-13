@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"mcfriend_end_addon","version":"1.0.0","name":"McFriend End Trips","description":"Permits Borya to enter an End portal and return.","environment":"*","depends":{"mcfriend":"*","minecraft":"1.21.1","java":">=21"}}

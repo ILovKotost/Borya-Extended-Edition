@@ -1,0 +1,25 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.21'
+}
+version = '1.0.0'
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://api.modrinth.com/maven' }
+    mavenCentral()
+}
+sourceSets.main {
+    java.setSrcDirs(['src'])
+    resources.setSrcDirs(['src'])
+    resources.exclude('**/*.java')
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.165.0+26.3'
+    compileOnly files(providers.gradleProperty('boryaJar').get())
+    compileOnly 'maven.modrinth:litematica:0.29.2'
+    compileOnly 'maven.modrinth:malilib:0.30.3'
+
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

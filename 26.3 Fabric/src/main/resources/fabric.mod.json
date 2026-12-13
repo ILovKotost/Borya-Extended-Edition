@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "mcfriend",
+  "version": "1.0.0+hf10.26.3",
+  "name": "Боря",
+  "description": "Друг, который живёт рядом, учится у тебя и растёт вместе с тобой. Бета. Встроенный редактор скинов, косметики, звуков и фраз.",
+  "authors": [
+    "DoNila",
+    "TIXYYY"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/mcfriend/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.donila.friend.McFriend",
+      "net.donila.friend.skills.SkillNetwork",
+      "net.donila.friend.talk.AiDialogues"
+    ],
+    "client": [
+      "net.donila.friend.client.McFriendClient",
+      "net.donila.friend.client.BoryaOptions",
+      "ru.tixyyy.boryaskineditor.BoryaSkinEditor"
+    ]
+  },
+  "mixins": [
+    "mcfriend.mixins.json",
+    {
+      "config": "mcfriend.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "borya_skin_editor.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "provides": [
+    "borya_skin_editor"
+  ],
+  "jars": [
+    {
+      "file": "META-INF/jars/jlayer-1.0.1.4.jar"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "@I_Lov_Kotost",
+      "contact": {
+        "homepage": "https://t.me/I_Lov_Kotost"
+      }
+    }
+  ]
+}

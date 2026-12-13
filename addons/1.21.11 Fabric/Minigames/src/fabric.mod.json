@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "environment": "*",
+  "depends": {
+    "mcfriend": "*",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  },
+  "id": "mcfriend_minigames",
+  "name": "Borya Minigames",
+  "entrypoints": {
+    "main": [
+      "mcfriend.addons.minigames.Minigames"
+    ]
+  }
+}

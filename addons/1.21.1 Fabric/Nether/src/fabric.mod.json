@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"mcfriend_nether_addon","version":"1.0.0","name":"McFriend Nether Trips","description":"Enables Borya's Nether portal travel.","environment":"*","depends":{"mcfriend":"*","minecraft":"1.21.1","java":">=21"}}

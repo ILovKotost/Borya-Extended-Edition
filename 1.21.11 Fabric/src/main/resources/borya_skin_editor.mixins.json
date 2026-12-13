@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "package": "ru.tixyyy.boryaskineditor.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FaceLayerMixin",
+    "SoundLoaderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

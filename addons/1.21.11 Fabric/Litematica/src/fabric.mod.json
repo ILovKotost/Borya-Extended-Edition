@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "environment": "*",
+  "depends": {
+    "mcfriend": "*",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  },
+  "id": "mcfriend_litematica_bridge",
+  "name": "Borya Litematica Bridge",
+  "mixins": [
+    "borya-litematica.mixins.json"
+  ],
+  "suggests": {
+    "litematica": "0.19.61",
+    "malilib": ">=0.21.10"
+  }
+}

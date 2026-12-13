@@ -1,0 +1,19 @@
+plugins {
+    id 'base'
+}
+
+def patchJar = tasks.register('patchJar', Exec) {
+    workingDir = projectDir
+    def python = providers.gradleProperty('python').orElse('python')
+    commandLine python.get(), 'build_patch.py'
+    def cache = providers.gradleProperty('patchCache').orNull
+    if (cache != null) {
+        args '--cache', cache
+    }
+    inputs.files(fileTree('src/main/java'), fileTree('src/main/resources'), file('original/mcfriend.jar'), file('build_patch.py'), file('WidenForCompile.java'))
+    outputs.file(layout.buildDirectory.file('McFriend_1.0.0_mine_patch.jar'))
+}
+
+tasks.named('assemble') {
+    dependsOn patchJar
+}

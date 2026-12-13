@@ -1,0 +1,321 @@
+package net.donila.friend.client.skills;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.class_1011;
+import net.minecraft.class_1043;
+import net.minecraft.class_332;
+import net.minecraft.class_2960;
+import net.minecraft.class_310;
+import net.minecraft.class_3298;
+import net.minecraft.class_1011.class_1012;
+import org.joml.Matrix4f;
+
+@Environment(EnvType.CLIENT)
+final class SkillArt implements AutoCloseable {
+   private final List<class_1043> мои = new ArrayList<>();
+   private final Map<String, SkillArt.Текстура> текстуры = new HashMap<>();
+   private final Map<String, SkillArt.Картинка> картинки = new HashMap<>();
+   private static final double КОС = Math.cos(0.17453292);
+   private static final double СИН = Math.sin(0.17453292);
+
+   SkillArt.Картинка картинка(class_2960 где) {
+      String ключ = где.toString();
+      if (this.картинки.containsKey(ключ)) {
+         return this.картинки.get(ключ);
+      } else {
+         SkillArt.Картинка к = null;
+         Optional<class_3298> r = class_310.method_1551().method_1478().method_14486(где);
+         if (r.isPresent()) {
+            try (InputStream in = r.get().method_14482()) {
+               class_1011 im = class_1011.method_4310(class_1012.field_4997, in);
+
+               try {
+                  int w = im.method_4307();
+                  int h = im.method_4323();
+                  int[] p = new int[w * h];
+
+                  for (int y = 0; y < h; y++) {
+                     for (int x = 0; x < w; x++) {
+                        int argb = im.method_61940(x, y);
+                        int c = (argb & 0xFF00FF00) | ((argb >>> 16) & 255) | ((argb & 255) << 16);
+                        p[y * w + x] = c & -16711936 | (c & 0xFF) << 16 | c >>> 16 & 0xFF;
+                     }
+                  }
+
+                  к = new SkillArt.Картинка(w, h, p);
+               } catch (Throwable var15) {
+                  if (im != null) {
+                     try {
+                        im.close();
+                     } catch (Throwable var14) {
+                        var15.addSuppressed(var14);
+                     }
+                  }
+
+                  throw var15;
+               }
+
+               if (im != null) {
+                  im.close();
+               }
+            } catch (IOException var17) {
+               к = null;
+            }
+         }
+
+         this.картинки.put(ключ, к);
+         return к;
+      }
+   }
+
+   SkillArt.Текстура текстура(String ключ, SkillArt.Картинка к, int крупно, int поле, boolean гладко) {
+      SkillArt.Текстура т = this.текстуры.get(ключ);
+      if (т == null && к != null) {
+         т = this.новая(к, крупно, поле, гладко);
+         this.текстуры.put(ключ, т);
+      }
+
+      return т;
+   }
+
+   SkillArt.Текстура новая(SkillArt.Картинка к, int крупно, int поле, boolean гладко) {
+      int w = к.w() * крупно + 2 * поле;
+      int h = к.h() * крупно + 2 * поле;
+      var gpu = new class_1043("Borya skill artwork", w, h, true);
+      var texture = new SkillArt.Текстура(gpu, (float)поле / (к.w() * крупно), гладко);
+      try {
+         this.залить(texture, к, крупно, поле, гладко);
+         this.мои.add(gpu);
+      } catch (RuntimeException | Error failure) {
+         gpu.close();
+         throw failure;
+      }
+      return texture;
+   }
+
+   void залить(SkillArt.Текстура т, SkillArt.Картинка к, int крупно, int поле, boolean гладко) {
+      class_1011 im = т.gpu().method_4525();
+      im.method_4326(0, 0, im.method_4307(), im.method_4323(), 0);
+      for (int y = 0; y < к.h(); y++) {
+         for (int x = 0; x < к.w(); x++) {
+            int c = к.p()[y * к.w() + x];
+            int a = c >>> 24;
+            int r = (c >>> 16 & 255) * a / 255;
+            int g = (c >>> 8 & 255) * a / 255;
+            int b = (c & 255) * a / 255;
+            im.method_4326(поле + x * крупно, поле + y * крупно, крупно, крупно, a << 24 | r << 16 | g << 8 | b);
+         }
+      }
+      т.gpu().method_4524();
+   }
+
+   static void квад(class_332 context, Matrix4f м, SkillArt.Текстура т, float x0, float y0, float x1, float y1, float r, float g, float b, float a, boolean сложить) {
+      квад(context, м, т, x0, y0, x1, y1, r, g, b, a, сложить ? 1 : 0);
+   }
+
+   static void квадУмножить(class_332 context, Matrix4f м, SkillArt.Текстура т, float x0, float y0, float x1, float y1) {
+      квад(context, м, т, x0, y0, x1, y1, 1.0F, 1.0F, 1.0F, 1.0F, 2);
+   }
+
+   private static void квад(class_332 context, Matrix4f м, SkillArt.Текстура т, float x0, float y0, float x1, float y1, float r, float g, float b, float a, int смесь) {
+      float пx = (x1 - x0) * т.поле();
+      float пy = (y1 - y0) * т.поле();
+      x0 -= пx;
+      x1 += пx;
+      y0 -= пy;
+      y1 += пy;
+      SkillArtwork.draw(context, м, т.gpu(), т.smooth(), x0, y0, x1, y1, r, g, b, a, смесь);
+   }
+
+   static SkillArt.Картинка тусклее(SkillArt.Картинка к, double k, double серость) {
+      int[] p = new int[к.p().length];
+
+      for (int i = 0; i < p.length; i++) {
+         int c = к.p()[i];
+         int r = c >> 16 & 0xFF;
+         int g = c >> 8 & 0xFF;
+         int b = c & 0xFF;
+         double m = (r + g + b) / 3.0;
+         p[i] = c & 0xFF000000 | (int)((r + (m - r) * серость) * k) << 16 | (int)((g + (m - g) * серость) * k) << 8 | (int)((b + (m - b) * серость) * k);
+      }
+
+      return new SkillArt.Картинка(к.w(), к.h(), p);
+   }
+
+   static SkillArt.Картинка белая(SkillArt.Картинка к) {
+      int[] p = new int[к.p().length];
+
+      for (int i = 0; i < p.length; i++) {
+         p[i] = к.p()[i] & 0xFF000000 | 16777215;
+      }
+
+      return new SkillArt.Картинка(к.w(), к.h(), p);
+   }
+
+   @Override
+   public void close() {
+      for (class_1043 texture : this.мои) {
+         texture.close();
+      }
+
+      this.мои.clear();
+      this.текстуры.clear();
+      this.картинки.clear();
+   }
+
+   static int[] подготовитьБлеск(SkillArt.Картинка т) {
+      int[] out = new int[т.w() * т.h()];
+
+      for (int i = 0; i < out.length; i++) {
+         int c = т.p()[i];
+         int r = (int)(Math.pow((c >> 16 & 0xFF) * 0.75, 2.0) / 255.0);
+         int g = (int)(Math.pow((c >> 8 & 0xFF) * 0.75, 2.0) / 255.0);
+         int b = (int)(Math.pow((c & 0xFF) * 0.75, 2.0) / 255.0);
+         out[i] = 0xFF000000 | r << 16 | g << 8 | b;
+      }
+
+      return out;
+   }
+
+   static void блеск(int[] текстура, int T, boolean[] маска, float[] цвет, long now, int[] out) {
+      long l = now * 4L;
+      double ox = -T * (l % 110000L / 110000.0);
+      double oy = T * (l % 30000L / 30000.0);
+      int j = 0;
+
+      for (int i = 0; j < 32; j++) {
+         for (int k = 0; k < 32; i++) {
+            if (!маска[i]) {
+               out[i] = 0;
+            } else {
+               double px = (k + 0.5) / 2.0;
+               double py = (j + 0.5) / 2.0;
+               double u = КОС * px - СИН * py + ox - 0.5;
+               double v = СИН * px + КОС * py + oy - 0.5;
+               int u0 = (int)Math.floor(u);
+               int v0 = (int)Math.floor(v);
+               double fu = u - u0;
+               double fv = v - v0;
+               int x0 = Math.floorMod(u0, T);
+               int y0 = Math.floorMod(v0, T);
+               int x1 = (x0 + 1) % T;
+               int y1 = (y0 + 1) % T;
+               int[] к = new int[3];
+               int c = 0;
+
+               for (int сдв = 16; c < 3; сдв -= 8) {
+                  double a = текстура[y0 * T + x0] >> сдв & 0xFF;
+                  double b1 = текстура[y0 * T + x1] >> сдв & 0xFF;
+                  double c1 = текстура[y1 * T + x0] >> сдв & 0xFF;
+                  double d1 = текстура[y1 * T + x1] >> сдв & 0xFF;
+                  к[c] = байт((a * (1.0 - fu) + b1 * fu) * (1.0 - fv) + (c1 * (1.0 - fu) + d1 * fu) * fv);
+                  c++;
+               }
+
+               if (цвет != null) {
+                  double y = (к[0] + к[1] + к[2]) / 3.0;
+
+                  for (int cx = 0; cx < 3; cx++) {
+                     к[cx] = байт(y * цвет[cx]);
+                  }
+               }
+
+               out[i] = 0xFF000000 | к[0] << 16 | к[1] << 8 | к[2];
+            }
+
+            k++;
+         }
+      }
+   }
+
+   private static int байт(double v) {
+      return (int)Math.max(0.0, Math.min(255.0, Math.rint(v)));
+   }
+
+   static SkillArt.Картинка трещины(SkillArt.Картинка значок, SkillArt.Картинка стадия) {
+      int w = значок.w();
+      int h = значок.h();
+      int[] p = new int[w * h];
+
+      for (int y = 0; y < h; y++) {
+         for (int x = 0; x < w; x++) {
+            int c = значок.p()[y * w + x];
+            int a = c >>> 24;
+            if (a != 0) {
+               int t = стадия.p()[y * стадия.h() / h * стадия.w() + x * стадия.w() / w];
+               double ta = (t >>> 24) / 255.0 * 0.9;
+               int r = (int)Math.round((t >> 16 & 0xFF) * ta + (c >> 16 & 0xFF) * (1.0 - ta));
+               int g = (int)Math.round((t >> 8 & 0xFF) * ta + (c >> 8 & 0xFF) * (1.0 - ta));
+               int b = (int)Math.round((t & 0xFF) * ta + (c & 0xFF) * (1.0 - ta));
+               p[y * w + x] = a << 24 | r << 16 | g << 8 | b;
+            }
+         }
+      }
+
+      return new SkillArt.Картинка(w, h, p);
+   }
+
+   static SkillArt.Картинка трещиныКруга(SkillArt.Картинка стадия, SkillArt.Картинка медальон) {
+      int w = медальон.w();
+      int h = медальон.h();
+      int[] p = new int[w * h];
+
+      for (int y = 0; y < h; y++) {
+         for (int x = 0; x < w; x++) {
+            int t = стадия.p()[y % стадия.h() * стадия.w() + x % стадия.w()];
+            int a = (t >>> 24) * (медальон.p()[y * w + x] >>> 24) / 255;
+            if (a != 0) {
+               int r = Math.min(255, 2 * (t >> 16 & 0xFF));
+               int g = Math.min(255, 2 * (t >> 8 & 0xFF));
+               int b = Math.min(255, 2 * (t & 0xFF));
+               p[y * w + x] = a << 24 | r << 16 | g << 8 | b;
+            }
+         }
+      }
+
+      return new SkillArt.Картинка(w, h, p);
+   }
+
+   static SkillArt.Картинка круг(int n) {
+      int[] p = new int[n * n];
+      double r = n / 2.0;
+
+      for (int y = 0; y < n; y++) {
+         for (int x = 0; x < n; x++) {
+            double d = Math.hypot(x + 0.5 - r, y + 0.5 - r);
+            double a = Math.max(0.0, Math.min(1.0, r - d + 0.5));
+            p[y * n + x] = (int)Math.round(a * 255.0) << 24 | 16777215;
+         }
+      }
+
+      return new SkillArt.Картинка(n, n, p);
+   }
+
+   static boolean[] маска32(SkillArt.Картинка к) {
+      boolean[] м = new boolean[1024];
+
+      for (int j = 0; j < 32; j++) {
+         for (int k = 0; k < 32; k++) {
+            м[j * 32 + k] = к.p()[j * к.h() / 32 * к.w() + k * к.w() / 32] >>> 24 > 127;
+         }
+      }
+
+      return м;
+   }
+
+   @Environment(EnvType.CLIENT)
+   record Картинка(int w, int h, int[] p) {
+   }
+
+   @Environment(EnvType.CLIENT)
+   record Текстура(class_1043 gpu, float поле, boolean smooth) {
+   }
+}

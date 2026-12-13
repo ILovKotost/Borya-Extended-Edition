@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"mcfriend_travel","version":"1.0.0","name":"McFriend Travel","environment":"*","entrypoints":{"main":["mcfriend.addons.travel.Travel"]},"depends":{"mcfriend":"*","fabric-api":"*","minecraft":"1.21.1","java":">=21"}}

@@ -1,0 +1,11 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+rootProject.name = 'mcfriend'
+if (providers.gradleProperty('fullSource').isPresent()) {
+    rootProject.buildFileName = 'build-full-source.gradle'
+}

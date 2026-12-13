@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "package": "net.donila.friend.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ExampleMixin",
+    "LookAtPlayerGoalAccess",
+    "MobHearsBorya",
+    "BlockItemPlacing",
+    "ChunkBlockChange",
+    "CreeperRepair",
+    "CreeperAvoidsBorya",
+    "BiomeForced",
+    "SkipNightWithBorya",
+    "MobTargetsBorya",
+    "TargetGoalSwitch",
+    "MobVoice",
+    "SynchedEntityDataAccess",
+    "FallingBlockAccess",
+    "HangingAccess",
+    "ItemAgeAccess",
+    "ServerLevelToWindow",
+    "SpawnNearBorya",
+    "DespawnNearBorya",
+    "FurnaceFuelAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

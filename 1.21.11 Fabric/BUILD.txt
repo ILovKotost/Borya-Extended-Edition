@@ -1,0 +1,3 @@
+Сборка
+
+Запусти Gradle 9.6.0 с JDK 21. Из этой папки запусти gradle build. JAR появится в build/libs.

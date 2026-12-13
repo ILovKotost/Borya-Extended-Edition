@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mcfriend_recovery",
+  "version": "1.0.0",
+  "name": "McFriend Death Recovery",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "mcfriend.addons.recovery.Recovery"
+    ]
+  },
+  "mixins": [
+    "mcfriend-recovery.mixins.json"
+  ],
+  "depends": {
+    "mcfriend": "*",
+    "fabric-api": "*",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabricloader": ">=0.20.1"
+  }
+}

@@ -1,0 +1,23 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.17.21'
+}
+version = '1.0.0'
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://api.modrinth.com/maven' }
+    mavenCentral()
+}
+sourceSets.main {
+    java.setSrcDirs(['src'])
+    resources.setSrcDirs(['src'])
+    resources.exclude('**/*.java')
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings loom.layered { mappings file('../../../1.21.11 Fabric/mappings/intermediary-names.tiny') }
+    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.139.4+1.21.11'
+    modCompileOnly files(providers.gradleProperty('boryaJar').get())
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

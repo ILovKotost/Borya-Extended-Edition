@@ -1,0 +1,4 @@
+Устанавливай дополнения из папки своей версии Minecraft рядом с основным JAR Бори.
+Для кнопки «Чертёж Бори» установи Litematica 0.29.2 и MaLiLib 0.30.3 для 26.3.
+https://modrinth.com/mod/litematica
+https://modrinth.com/mod/malilib

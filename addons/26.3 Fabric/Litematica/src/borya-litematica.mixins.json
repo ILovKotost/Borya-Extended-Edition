@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "mcfriend.addons.litematica.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlueprintReceiver"
+  ],
+  "client": [
+    "PlacementScreen"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

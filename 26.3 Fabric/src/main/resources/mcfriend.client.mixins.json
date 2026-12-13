@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "package": "net.donila.friend.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ExampleClientMixin",
+    "WardrobeBackground",
+    "WardrobeButton",
+    "GuiTexts",
+    "ParticleLightFromWindow",
+    "WarmFieldSelection",
+    "ChatLinesAccess",
+    "RenderLayerInvoker",
+    "GuiTextureInvoker",
+    "GuiItemTintState",
+    "GuiItemTintRenderer",
+    "CompanionRenderDispatch",
+    "WindowSwing"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
